@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-jakarta), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-wa: var(--wa);
+  --color-wa-soft: var(--wa-soft);
+  --color-ok: var(--ok);
+}
+
+/* ---------- Design tokens: light (default) ---------- */
+:root {
+  --bg: #f4f4f1;
+  --bg-soft: #fafaf8;
+  --panel: #ffffff;
+  --panel-2: #eeeee9;
+  --line: rgb(17 17 22 / 0.1);
+  --line-strong: rgb(17 17 22 / 0.22);
+  --ink: #131318;
+  --ink-soft: #3c3c45;
+  --muted: #6d6d78;
+  --accent: #e28800;
+  --accent-strong: #f0a11e;
+  --accent-ink: #1d1304;
+  --accent-soft: rgb(226 136 0 / 0.11);
+  --wa: #17984c;
+  --wa-soft: rgb(37 211 102 / 0.12);
+  --ok: #12925b;
+}
+
+/* ---------- Design tokens: dark (bawaan situs) ---------- */
+.dark {
+  --bg: #0a0a0d;
+  --bg-soft: #0f0f14;
+  --panel: #15151b;
+  --panel-2: #1c1c24;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --ink: #f4f4f2;
+  --ink-soft: #c9c9d1;
+  --muted: #9a9aa6;
+  --accent: #ffb224;
+  --accent-strong: #ffc75e;
+  --accent-ink: #1d1304;
+  --accent-soft: rgb(255 178 36 / 0.12);
+  --wa: #1fc760;
+  --wa-soft: rgb(37 211 102 / 0.14);
+  --ok: #34d399;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    text-rendering: optimizeLegibility;
+  }
+  section[id],
+  div[id] {
+    scroll-margin-top: 92px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Utilities khas bengkel ---------- */
+
+/* Garis hazard industri (stripe safety) */
+@utility hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* Grid blueprint halus untuk latar hero / CTA */
+@utility blueprint {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Judul display tegas */
+@utility display-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
